@@ -67,7 +67,7 @@ async function dismissBanners(page) {
     .catch(() => {});
 }
 
-async function capture(name, t, browser) {
+async function capture(t, browser) {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1080 },
     deviceScaleFactor: 2,
@@ -103,5 +103,5 @@ if (which && !TARGETS[which]) {
 }
 
 const browser = await chromium.launch({ channel: "chrome" });
-for (const [name, t] of entries) await capture(name, t, browser);
+for (const [, t] of entries) await capture(t, browser);
 await browser.close();
