@@ -40,6 +40,13 @@ const tabs = [
     src: "https://compassion.awhinatech.nz/",
     title: "Compassion Soup Kitchen",
   },
+  {
+    id: "sf",
+    label: "Satisfy",
+    url: "volunteer.satisfyfoodrescue.org.nz",
+    src: "https://volunteer.satisfyfoodrescue.org.nz/",
+    title: "Satisfy Food Rescue",
+  },
 ];
 const initial = tabs[0];
 ---
@@ -55,10 +62,6 @@ const initial = tabs[0];
   </svg>
   <div class="inner">
     <FadeUp>
-      <span class="eyebrow">Custom software for Aotearoa charities</span>
-    </FadeUp>
-
-    <FadeUp delay={60}>
       <h1 class="headline">
         Stop renting the tools<br />
         <span class="accent">your charity runs on.</span>
@@ -161,7 +164,7 @@ const initial = tabs[0];
         </div>
         <div class="stat trust">
           <dt class="stat-l muted">Trusted by</dt>
-          <dd class="stat-orgs">Everybody Eats · Fair Food NZ · Compassion</dd>
+          <dd class="stat-orgs">Everybody Eats · Fair Food NZ · Compassion · Satisfy</dd>
         </div>
       </dl>
     </FadeUp>
@@ -205,7 +208,7 @@ const initial = tabs[0];
     font-size: clamp(44px, 6.4vw, 86px);
     line-height: 1.04;
     letter-spacing: -0.018em;
-    margin: 24px 0 0;
+    margin: 0;
     text-wrap: balance;
   }
 

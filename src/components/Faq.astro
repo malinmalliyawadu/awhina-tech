@@ -1,0 +1,387 @@
+---
+import FadeUp from "./FadeUp.astro";
+
+/*
+ * The three things every first call ends up on: when we're reachable, what
+ * happens if we're not, and where the data lives. Each answer has a stable id
+ * so it can be linked to directly after a call (e.g. /#faq-continuity).
+ * Answers are trusted static HTML (a few carry a link or a short list).
+ */
+type Item = { id: string; q: string; a: string };
+type Group = { label: string; items: Item[] };
+
+const groups: Group[] = [
+  {
+    label: "Availability",
+    items: [
+      {
+        id: "faq-hours",
+        q: "When can we reach you?",
+        a: `<p>Weekdays, during business hours, New Zealand time. Email, phone or a video call, whichever suits you. Emails get a reply within a day, two at most. That's when changes and new work get done too.</p>`,
+      },
+      {
+        id: "faq-urgent",
+        q: "What if something breaks outside those hours?",
+        a: `<p>Every site and app is monitored with automated health checks. If one goes down, we're notified straight away, often before you've noticed, and we look at it the same day, weekends included. Anything that can wait, like a typo or a new field on a form, goes in for the next working day.</p>`,
+      },
+    ],
+  },
+  {
+    label: "Continuity",
+    items: [
+      {
+        id: "faq-continuity",
+        q: "Āwhina is one developer. What happens if you're not around?",
+        a: `<p>It's the right question to ask, and we set things up so the answer doesn't depend on one person.</p>
+<ul>
+  <li>The code lives in your charity's own GitHub account, with your charity as an owner.</li>
+  <li>Your domain and DNS are registered in your charity's name.</li>
+  <li>You get a written handover guide, your client hub, covering how everything works and where it lives.</li>
+</ul>
+<p>It's all built on mainstream, widely used tools, so another developer can pick it up from there without starting over.</p>`,
+      },
+      {
+        id: "faq-leaving",
+        q: "What if we stop paying, or want to move on?",
+        a: `<p>You keep everything: the code, the data and the domain. We'll help you move to a new host or a new developer, hand over the guide, and then remove our own access. Cancel any time.</p>`,
+      },
+    ],
+  },
+  {
+    label: "Data and privacy",
+    items: [
+      {
+        id: "faq-data-location",
+        q: "Where is our data stored?",
+        a: `<p>On Vultr servers in Sydney, Australia. That keeps hosting costs low, which is part of how the price stays at $200 a month.</p>
+<p>If your data needs to stay in Aotearoa, for Māori data sovereignty, a funder's requirement or your board's preference, we can host it with a New Zealand provider instead.</p>`,
+      },
+      {
+        id: "faq-data-access",
+        q: "Who can see our data?",
+        a: `<p>Your team, and Malin, only to keep things running. Nobody else has access, and your data is never sold or used for anything else. If your app relies on another service, like an email sender or analytics, we'll tell you which one and what it sees. When you move on, our access is removed.</p>`,
+      },
+      {
+        id: "faq-security",
+        q: "How is it kept secure?",
+        a: `<p>Everything runs over HTTPS. Passwords are hashed, so they're never stored as written. Backups are encrypted. Every project's code is watched by automated tools that flag vulnerable dependencies and leaked secrets, so security patches go in promptly, not whenever someone remembers.</p>`,
+      },
+      {
+        id: "faq-privacy-act",
+        q: "What about the Privacy Act?",
+        a: `<p>We work under the Privacy Act 2020. If there's ever a breach involving your data, we'll tell you straight away, help you work out whether it needs reporting to the Privacy Commissioner, and help you tell the people affected.</p>`,
+      },
+    ],
+  },
+];
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="inner">
+    <FadeUp>
+      <div class="header">
+        <h2 id="faq-title" class="title">The questions every first call gets to.</h2>
+        <p class="lede">
+          Who's around and when, what happens if we're not, and where your
+          data lives. Straight answers here, so the call can be about your
+          mahi.
+        </p>
+        <p class="aside">
+          Something else on your mind?{" "}<a href="#contact">Ask in the form below</a>{" "}or{" "}<a
+            href="https://cal.com/awhina-tech"
+            target="_blank"
+            rel="noopener">book a kōrero</a>.
+        </p>
+      </div>
+    </FadeUp>
+
+    <FadeUp delay={80}>
+      <div class="groups">
+        {
+          groups.map((g) => (
+            <div class="group">
+              <h3 class="group-label">{g.label}</h3>
+              <div class="items">
+                {g.items.map((it) => (
+                  <details class="item" id={it.id}>
+                    <summary>
+                      <span class="q">{it.q}</span>
+                      <span class="mark" aria-hidden="true" />
+                    </summary>
+                    <div class="a" set:html={it.a} />
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </FadeUp>
+  </div>
+</section>
+
+<script>
+  // Open the answer a link points at (e.g. /#faq-continuity), on load and on
+  // in-page hash changes. Native <details> doesn't do this in every browser.
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+</script>
+
+<style>
+  .faq {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 112px var(--pad-x);
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  /* The header stays in view while the answers scroll past it. */
+  .inner > :first-child {
+    position: sticky;
+    top: 112px;
+  }
+
+  .header {
+    display: grid;
+    gap: 12px;
+  }
+
+  .title {
+    font-size: clamp(32px, 3.8vw, 46px);
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 4px 0 0;
+    max-width: 44ch;
+  }
+
+  .aside {
+    margin: 16px 0 0;
+    padding-left: 14px;
+    border-left: 2px solid var(--pounamu);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 44ch;
+  }
+
+  .aside a,
+  .a :global(a) {
+    color: var(--pounamu);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: opacity 160ms ease;
+  }
+
+  .aside a:hover,
+  .a :global(a:hover) {
+    opacity: 0.72;
+  }
+
+  .aside a:focus-visible,
+  .a :global(a:focus-visible) {
+    outline: 2px solid var(--pounamu);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .groups {
+    display: grid;
+    gap: 48px;
+  }
+
+  .group-label {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+
+  .item {
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 96px;
+  }
+
+  .item:first-child {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+    cursor: pointer;
+    border-radius: 4px;
+    touch-action: manipulation;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--pounamu);
+    outline-offset: 4px;
+  }
+
+  .q {
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 160ms ease;
+  }
+
+  summary:hover .q {
+    color: var(--pounamu);
+  }
+
+  /* Plus that becomes a minus: the vertical bar folds away when open. */
+  .mark {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-blob);
+    background: var(--pounamu-soft);
+    color: var(--pounamu);
+    flex-shrink: 0;
+    transition: background 160ms ease;
+  }
+
+  .mark::before,
+  .mark::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .mark::after {
+    transform: rotate(90deg);
+  }
+
+  .item[open] .mark::after {
+    transform: rotate(90deg) scaleX(0);
+  }
+
+  .a {
+    padding: 0 52px 24px 0;
+    max-width: 64ch;
+  }
+
+  .a :global(p),
+  .a :global(li) {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .a :global(p) {
+    margin: 0 0 12px;
+  }
+
+  .a :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .a :global(ul) {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .a :global(li) {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .a :global(li)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 11px;
+    height: 1px;
+    background: var(--pounamu);
+  }
+
+  /* Smooth open/close where the browser can animate to `auto` height. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .item {
+        interpolate-size: allow-keywords;
+      }
+      .item::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition:
+          block-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+          content-visibility 260ms allow-discrete;
+      }
+      .item[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mark::before,
+    .mark::after {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding: 72px var(--pad-x);
+    }
+    .inner > :first-child {
+      position: static;
+    }
+    .header {
+      max-width: 640px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .groups {
+      gap: 40px;
+    }
+    .a {
+      padding-right: 0;
+    }
+  }
+</style>
