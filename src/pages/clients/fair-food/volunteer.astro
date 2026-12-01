@@ -104,7 +104,6 @@ const isCode = (b: Block): b is { code: string[]; caption?: string } =>
     <div class="inner">
       <FadeUp>
         <header class="head">
-          <span class="eyebrow">{client.name}</span>
           <h1 class="title">{project.name}</h1>
           <p class="lede">{project.intro}</p>
           <div class="actions">
@@ -283,7 +282,6 @@ const isCode = (b: Block): b is { code: string[]; caption?: string } =>
 
           <FadeUp delay={110}>
             <section id="maintainers" class="tech" aria-labelledby="tech-h">
-              <span class="eyebrow">For maintainers</span>
               <h2 id="tech-h" class="tech-title">Under the hood</h2>
               <p class="tech-note">
                 The technical detail — for Āwhina and any developer picking
@@ -721,7 +719,7 @@ const isCode = (b: Block): b is { code: string[]; caption?: string } =>
     line-height: 1.06;
     letter-spacing: -0.03em;
     font-weight: 500;
-    margin: 12px 0 0;
+    margin: 0;
     text-wrap: balance;
   }
 
@@ -1087,7 +1085,7 @@ const isCode = (b: Block): b is { code: string[]; caption?: string } =>
     line-height: 1.12;
     letter-spacing: -0.025em;
     font-weight: 500;
-    margin: 12px 0 0;
+    margin: 0;
   }
 
   .tech-note {
